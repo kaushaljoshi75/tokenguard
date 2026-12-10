@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+docs
+tests
+scripts
+*.md
+.DS_Store
