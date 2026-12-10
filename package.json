@@ -1,0 +1,54 @@
+{
+  "name": "tokenguard",
+  "version": "1.0.0",
+  "description": "TokenGuard — Production-grade distributed rate limiter in Node.js (Fastify & Express) and Redis using atomic Lua Token Bucket, 5ms Circuit Breaker, and Fail-Open/Fail-Closed policies.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./fastify": {
+      "types": "./dist/services/fastify/fastify-rate-limiter.middleware.d.ts",
+      "default": "./dist/services/fastify/fastify-rate-limiter.middleware.js"
+    },
+    "./express": {
+      "types": "./dist/services/express/express-rate-limiter.middleware.d.ts",
+      "default": "./dist/services/express/express-rate-limiter.middleware.js"
+    }
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc && mkdir -p dist/redis/lua && cp src/redis/lua/*.lua dist/redis/lua/",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.ts\" \"tests/**/*.ts\"",
+    "start": "node dist/server.js",
+    "start:fastify": "node dist/services/fastify/fastify.server.js",
+    "start:express": "node dist/services/express/express.server.js",
+    "dev:fastify": "tsx watch src/services/fastify/fastify.server.ts",
+    "dev:express": "tsx watch src/services/express/express.server.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:concurrency": "tsx scripts/test-concurrency.ts",
+    "test:noscript": "tsx scripts/test-noscript.ts",
+    "bench:memory": "tsx scripts/bench-memory.ts",
+    "bench:load": "npm run build && tsx scripts/bench-load.ts",
+    "test:chaos": "tsx scripts/test-chaos.ts",
+    "verify:all": "npm test && npm run test:concurrency && npm run test:noscript && npm run bench:memory && npm run bench:load && npm run test:chaos"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "fastify": "^5.2.1",
+    "ioredis": "^5.4.2"
+  },
+  "devDependencies": {
+    "@types/autocannon": "^7.12.7",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.2",
+    "autocannon": "^8.0.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
